@@ -1,5 +1,15 @@
 # Campus AI — Ain Shams University Student Guide
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-3.11+-02569B?logo=flutter&logoColor=white" alt="Flutter"/>
+  <img src="https://img.shields.io/badge/Python-3.10--3.12-3776AB?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-0.111-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/LLM-Groq%20llama--3.3--70b-F55036?logo=groq&logoColor=white" alt="Groq"/>
+  <img src="https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black" alt="Firebase"/>
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3DDC84?logo=android&logoColor=white" alt="Platform"/>
+  <img src="https://img.shields.io/badge/RAG-Hybrid%20BM25%20%2B%20Vector-8A2BE2" alt="RAG"/>
+</p>
+
 > An intelligent mobile application for Faculty of Science students at Ain Shams University, featuring an Arabic-first AI chatbot powered by a local Retrieval-Augmented Generation (RAG) system.
 
 ---
@@ -7,6 +17,7 @@
 ## Table of Contents
 
 - [Project Overview](#project-overview)
+- [Screenshots](#screenshots)
 - [Language Composition](#language-composition)
 - [System Architecture](#system-architecture)
 - [Repository Structure](#repository-structure)
@@ -44,6 +55,21 @@ The Flutter app provides students with a comprehensive university companion:
 The RAG backend answers academic questions by retrieving relevant sections from the Faculty of Science student guide using hybrid search (semantic + keyword). 
 
 > **Important Note:** Currently, the system is configured to use the **Groq API** for LLM generation and reranking. This is designed for rapid presentation and cloud deployment on Hugging Face Spaces. However, the system is fully capable of running **100% locally and offline** using Ollama and local Hugging Face models by simply uncommenting the local configuration lines in the source code.
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/login.jpg" width="180" alt="Login Screen"/>
+  <img src="docs/screenshots/home.jpg" width="180" alt="Home Screen"/>
+  <img src="docs/screenshots/chatbot.jpg" width="180" alt="AI Chatbot"/>
+</p>
+<p align="center">
+  <img src="docs/screenshots/gpa.jpg" width="180" alt="GPA Calculator"/>
+  <img src="docs/screenshots/services.jpg" width="180" alt="Services"/>
+  <img src="docs/screenshots/map.jpg" width="180" alt="Campus Map"/>
+</p>
 
 ---
 
@@ -135,13 +161,13 @@ The repository consists of **multiple programming languages** optimized for thei
 ## Repository Structure
 
 ```
-campus_ai/
+campus-ai/
 ├── src/
 │   ├── flutter/                      # Flutter mobile application (57.1%)
 │   │   ├── lib/                      # Dart source code
 │   │   │   ├── main.dart             # App entry point
 │   │   │   ├── app.dart              # Main navigation (PageView + BottomNav)
-│   │   │   ├── firebase_options.dart # Firebase configuration
+│   │   │   ├── firebase_options.dart.example # Firebase configuration template (copy & fill)
 │   │   │   ├── core/
 │   │   │   │   ├── helper/           # Reusable UI components
 │   │   │   │   ├── theme/            # App colors, theme, dark mode
@@ -196,6 +222,8 @@ campus_ai/
 │           └── bm25_cache.pkl
 ├── exe/                              # Pre-built executables
 │   └── README.md                     # APK/binary distribution guide
+├── docs/
+│   └── screenshots/                  # App screenshots
 └── README.md                         # This file
 
 ```
@@ -427,8 +455,8 @@ GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 #### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/mohamed-Ihab55/campus_ai.git
-cd campus_ai/src/rag
+git clone https://github.com/malekahmed99/campus-ai.git
+cd campus-ai/src/rag
 ```
 
 #### Step 2 — Automated Setup (Recommended)
@@ -447,9 +475,9 @@ bash setup.sh
 3. Indexes `data/markdown/guide.md` into ChromaDB
 4. Starts FastAPI server at `http://0.0.0.0:8000`
 
-#### Step 2 — Manual Setup (Alternative)
+#### Step 3 — Manual Setup (Alternative)
 
-**Step 2a — Create Virtual Environment**
+**Step 3a — Create Virtual Environment**
 
 ```bash
 python -m venv .venv
@@ -462,7 +490,7 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-**Step 2b — Install Python Dependencies**
+**Step 3b — Install Python Dependencies**
 
 ```bash
 # WITH GPU support (CUDA 12.1 — recommended for RTX 3050+)
@@ -474,12 +502,12 @@ pip install torch==2.3.1+cpu --extra-index-url https://download.pytorch.org/whl/
 pip install -r requirements.txt
 ```
 
-**Step 2c — Set Up Groq API Key**
+**Step 3c — Set Up Groq API Key**
 
 1. Go to [console.groq.com](https://console.groq.com)
 2. Generate a new API Key.
 
-**Step 2d — Create Environment Configuration**
+**Step 3d — Create Environment Configuration**
 
 ```bash
 # Create .env in src/rag/ with content from "Environment Setup & Configuration" section above
@@ -500,7 +528,7 @@ EOF
 #### Step 1 — Navigate to Flutter Source Directory
 
 ```bash
-cd campus_ai/src/flutter
+cd campus-ai/src/flutter
 ```
 
 #### Step 2 — Install Flutter Dependencies
@@ -773,9 +801,10 @@ X-Sources:        [chunk indices]
 ```json
 {
   "status": "ok",
-  "ollama_connected": true,
-  "chunks_indexed": 1247,
-  "sessions_active": 2
+  "groq_connected": true,
+  "chunks_indexed": 363,
+  "sessions_active": 2,
+  "reranker_available": true
 }
 ```
 
@@ -832,7 +861,7 @@ curl -X DELETE http://localhost:8000/session/your-session-uuid
 | **Chatbot shows "Connection refused"** | RAG server not running | Ensure `python main.py` is running on port 8000 |
 | **App cannot reach RAG server** | Using `localhost` instead of LAN IP | Use your machine's actual LAN IP (run `ipconfig` or `ifconfig`) in `.env` |
 | **Slow first chat response** | Embedding model warmup | Normal — first query warms up embedder (~10s). Subsequent queries are faster. |
-| **"Ollama not connected" in `/health`** | Ollama server not running | Run `ollama serve` in a separate terminal before starting RAG server |
+| **"Groq not connected" in `/health`** | Invalid or missing Groq API key | Check `GROQ_API_KEY` in `src/rag/.env` is correct and not expired |
 | **Vectorstore seems empty / chunks not found** | Corrupted or missing vectorstore | Delete `src/rag/vectorstore/` folder and restart server (re-indexes automatically) |
 | **Firebase auth errors in Flutter** | Missing configuration files | Check `google-services.json` (Android) or `GoogleService-Info.plist` (iOS) are in correct directories |
 | **`flutter pub get` fails** | Flutter SDK outdated | Run `flutter upgrade` then retry |
@@ -854,7 +883,7 @@ curl -X DELETE http://localhost:8000/session/your-session-uuid
 - **Ollama:** https://ollama.com/library/gemma3
 - **ChromaDB:** https://www.trychroma.com/
 - **Firebase Console:** https://console.firebase.google.com
-- **GitHub Repository:** https://github.com/mohamed-Ihab55/campus_ai
+- **GitHub Repository:** https://github.com/malekahmed99/campus-ai
 
 ---
 
@@ -868,4 +897,4 @@ This project is proprietary and intended for educational purposes at Ain Shams U
 
 For issues, questions, or contributions, please refer to the GitHub repository or contact the development team.
 
-**Last Updated:** May 2026
+**Last Updated:** July 2026

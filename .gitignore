@@ -44,3 +44,9 @@ src/flutter/.flutter-plugins-dependencies
 
 # Environment secrets
 src/rag/.env
+src/flutter/.env
+
+# Firebase — do not commit real credentials
+src/flutter/android/app/google-services.json
+src/flutter/ios/Runner/GoogleService-Info.plist
+src/flutter/lib/firebase_options.dart
